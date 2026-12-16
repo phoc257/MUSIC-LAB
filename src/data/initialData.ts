@@ -1,0 +1,573 @@
+import {
+  CourseItem,
+  HistoryItem,
+  KnowledgeCategory,
+  NotificationItem,
+  PracticeRecord,
+  QuizQuestion,
+  TrackAnalysisResult,
+  TrackItem,
+} from '../types/music';
+
+export const STITCH_IMAGES = {
+  avatarUser:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDYkDbD8BpJcnylfkHXBCDnLbzdxMbAtouF5to0mRHvD7hpRKJyOrsRi2I2FC7fwY4sUZfxkvfoQWGuRktgDtX2lQt9zsw5GJ5wH0XthXwj97Ks2tKuhaSuiJPxhclH9TXfr1af4vjJuMK5UHlbxMl_fEb9RMXQBFKN_FIE3y639o-lpUM-6_DOKUSgv86klHZSwmqAMVvWEjB30H5Se7-WgCVOuC8oR03rGdeLLpJFbWqa9c-J',
+  aiExploreWave:
+    'https://lh3.googleusercontent.com/aida/ALJJyrALVCBYcneHK1CLzEnVzKHkHSVr7gR12h4HAjA5ELcXecMl6EWcdwCN5N9HGfzlZ64kySYwWI2ljm4wv3Sz3v22WFl0PtITA8_9GPtOPL4CffRfxMRv9cO17fSCn5QeUcVhnT0DOEWTj3hZRSRuamyq_4Hs4zW_E8kXSEu7GquedsVZF3O8_PbGxx1rVkF7E--J424U6fk64c5Rh68ZhuwgbgTOMgryuVdZFhphNAIeIVVtfrkrvbCYJKY',
+  courseDrumCover:
+    'https://lh3.googleusercontent.com/aida/ALJJyrC0i2ogSkGlB3OBQ8L_eYIm1LE7hmeuWH2SKhB21nNE_BbwHWcTVcplMv3x5hK1ZO3i3w3ilbPrPBgAFb-EYcxzBqP5VyJqBZJDrzPlk5VM1fy51krqm52QV7RuzJ6heyQhbaS3j_wIzL-TikeJRheO1UpL9FxCyfkE38C0N5UNfEpHyTFw9JzUeU3lFq8_lYiVc6a8hd9beM5IJ6GEF-btupVLXaQXMiPK3vV3g-tZWDNCgHgug2BC48owFQ',
+  courseChordCover:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDeR8b8IG_0Qvabsh-mElGVjMJ4vZwxCG_eGu6PssDwn68ctobgVNSoBE9WWztkmqLebzzEAkYdhY-eP-vhQ01r7Fm7bjqflWodfZUa1JmGvcy3onH26AmPxTphyTaNBGUcP0RsziI_6z7ikMDX-BdfHrTdOzzaxZ0pov7bnQP8ppVMSaDLAWf_u4IJcQcJWdjoJe7OXi-ePOqPzLyZ1VT0MdNZOkHO15F1PrvM0khluuzS0SaEF8_YM6EdVMg',
+  trackCover1:
+    'https://lh3.googleusercontent.com/aida/ALJJyrCLGGubOiushMtHBgGCLdoLC_gOrCyVUqmVfyAXDMhRauOSm-po4j2uTGRv4M-8l2TavFQFllHJSWomajAFa4AkvZ1tlZbDEyvMPQDfDIVxhTV7qzj7mnGwah2d9NFYJOQ4ncFdHZM1PN9CJipQWs1TttOGYpntkdsFrhyZ_HnSEsUlvnRLGNuPHhdeklRkCxu3J1xHEon1b7UJYgyHUnO-_z47hwSDCpG1ChUtJmyvpeHYKtaFaXcR',
+  trackCover2:
+    'https://lh3.googleusercontent.com/aida/ALJJyrAZFv_69FnHNqVE9e0v6vzEgOGKgHEoS5d8mZK61zhRPB7VUWsq_DDD_l3xMSo2o_TbQnSGlG6d1QK2APdzl0o1nw7XpFzDJ3sE2B4Nf5xDjOgr5tu0v72NI8z3S6wd6oVpm5GXwlybx9HS5Km97zgHUqhHXuh_LMFPROlUSaYaIQn7-xKOHwE6kJMUHlNraKM_uPaoZ6BnAtKu8X2S-Yyhkvy53TGUdZbiPnmFZTlvGYMppa0bd9-m',
+  heroMascotSynth:
+    'https://lh3.googleusercontent.com/aida/ALJJyrD38VpmSHpDeK3yavq_0O02ToDsVJklvuTLXI2h-X5mMk4bGFd-uG8b-EqUU1At6ECWb-e42SHvrER7PGkQlvM7-Q8RPinMtA7cPlmHeGxhlbRbCbmLNo0IgcnTExd2cGTtT54rLen2xyP1ek2JjlZUeZFX-u8uGkb5pI35icYj2MxS0zwwzCgntNCzvLvedwWqk8Z8kDv_fUWQFWdieSF4tVvTblF2zTOS_XchvbDcjk__X7XkB6neoC--iw',
+  communityStage:
+    'https://lh3.googleusercontent.com/aida/ALJJyrDuC4E0e1SMbMqsrOiyZIZ5k_on35Mra1Z7tN-ORi4RoPQbV5PZyFcHrOj94o08HfFQAEulR55MSfEiwqHzrTzf1UGXaS7lYKXkKKIP4roKkbFXvxSDWXT4HKlrMvQGAVhg0idZDRZGdypCxHJe0ywnAj2p4FNOfyEN24VEbaUYXjW1TpcZ3Baz4hdd-9bz6ne8vZ6FlvR2Or2XXin61jClBp3BXZ7NHQiNI6YwyCmIiDuMJ8gfJvjVuE4',
+};
+
+export interface PresetSample {
+  id: 'house' | 'synth' | 'lofi';
+  label: string;
+  url: string;
+  analysis: TrackAnalysisResult;
+}
+
+export const AI_PRESETS: PresetSample[] = [
+  {
+    id: 'house',
+    label: 'Aurora Dream (House)',
+    url: 'https://soundcloud.com/mochibeats/aurora-dream',
+    analysis: {
+      title: 'Aurora Dream',
+      bpm: '126 BPM',
+      genre: 'Progressive House',
+      mood: 'Melodic ・ 夢幻激昂',
+      instruments: ['4/4 強拍大鼓', 'Sidechain 貝斯', '寬廣合成器 Pad', '清亮 Pluck 旋律'],
+      notes:
+        '採用經典 Four-on-the-floor 穩健鼓點，主副歌之間透過長段 Risers 堆疊張力，在 Drop 段釋放寬廣的立體聲合成器。',
+      courseTag: '根據 Progressive House 推薦',
+      courseTitle: 'House 鼓點與 Sidechain 入門',
+      courseDuration: '10 分鐘實作 ・ +60 EXP',
+      similarGenre: 'Melodic House',
+      similarTracks: [
+        { title: 'Starlight Pulse', genre: 'Deep House', bpm: 124 },
+        { title: 'Horizon Drift', genre: 'Melodic House', bpm: 125 },
+      ],
+    },
+  },
+  {
+    id: 'synth',
+    label: '泡泡糖 Synth (Pop)',
+    url: 'https://open.spotify.com/track/bubblegum-synth',
+    analysis: {
+      title: '泡泡糖 Synth',
+      bpm: '118 BPM',
+      genre: 'Synth Pop',
+      mood: 'Future Funk ・ 歡樂多巴胺',
+      instruments: ['復古類比合成器', '彈跳 Funk Bass', '清脆 Clap 拍手聲', '糖果琶音 Arp'],
+      notes:
+        '以輕快跳躍的 16 分音符切分貝斯為骨幹，搭配明亮飽和的復古合成器音色與閃耀琶音，營造滿滿的多巴胺活力。',
+      courseTag: '根據 Synth Pop 推薦',
+      courseTitle: '復古合成器音色與琶音設計',
+      courseDuration: '12 分鐘實作 ・ +65 EXP',
+      similarGenre: 'Future Funk & Synth',
+      similarTracks: [
+        { title: 'Neon Candy Pop', genre: 'Synth Pop', bpm: 120 },
+        { title: 'Pastel Arcade', genre: 'Future Funk', bpm: 116 },
+      ],
+    },
+  },
+  {
+    id: 'lofi',
+    label: '雲朵 Lo-Fi (Chill)',
+    url: 'https://youtu.be/cloud-lofi-beats',
+    analysis: {
+      title: '雲朵 Lo-Fi',
+      bpm: '82 BPM',
+      genre: 'Lo-Fi Hip-Hop',
+      mood: 'Chillhop ・ 放鬆療癒',
+      instruments: ['黑膠雜訊氛圍', '溫暖電鋼琴', '慵懶搖擺鼓組', '柔和 Sub Bass'],
+      notes:
+        '刻意加入微幅 Swing 搖擺節奏與柔和低通濾波電鋼琴七和弦，打造適合深夜創作與專注學習的溫柔氛圍。',
+      courseTag: '根據 Lo-Fi Hip-Hop 推薦',
+      courseTitle: '爵士七和弦與 Lo-Fi 搖擺節奏',
+      courseDuration: '8 分鐘實作 ・ +50 EXP',
+      similarGenre: 'Chillhop & Jazzhop',
+      similarTracks: [
+        { title: 'Rainy Window Keys', genre: 'Lo-Fi Chill', bpm: 78 },
+        { title: 'Matcha Late Night', genre: 'Jazzhop', bpm: 84 },
+      ],
+    },
+  },
+];
+
+export const INITIAL_TRACKS: TrackItem[] = [
+  {
+    id: 'track-cloud-soda',
+    title: '雲朵蘇打 Cloud Soda',
+    artist: '@MochiBeats',
+    genre: 'Synth Pop',
+    bpm: 124,
+    coverUrl: STITCH_IMAGES.trackCover1,
+    likes: 328,
+    commentsCount: 42,
+    bookmarksCount: 119,
+    license: 'open',
+    isLiked: true,
+    isBookmarked: false,
+    isFollowing: false,
+    isHot: true,
+    isNew: false,
+    isEdm: true,
+    isRookie: false,
+    comments: [
+      { id: 'c1', author: '@LunaMix', text: '這個 Pluck 音色好夢幻！副歌切分超有律動感！', time: '15 分鐘前' },
+      { id: 'c2', author: '@YuzuLab', text: '請問 Bass 是用 Sawtooth 加 Low-pass 濾波嗎？', time: '1 小時前' },
+    ],
+  },
+  {
+    id: 'track-strawberry-space',
+    title: '草莓星際漫遊',
+    artist: '@LunaMix',
+    genre: 'Future Bass',
+    bpm: 128,
+    coverUrl: STITCH_IMAGES.trackCover2,
+    likes: 274,
+    commentsCount: 31,
+    bookmarksCount: 88,
+    license: 'stream',
+    isLiked: true,
+    isBookmarked: true,
+    isFollowing: true,
+    isHot: true,
+    isNew: false,
+    isEdm: true,
+    isRookie: false,
+    comments: [
+      { id: 'c3', author: '@MochiBeats', text: 'Drop 的 Sidechain 呼吸感做得很乾淨！', time: '2 小時前' },
+    ],
+  },
+  {
+    id: 'track-mint-soda',
+    title: '薄荷汽水節拍',
+    artist: '@YuzuLab',
+    genre: 'Lo-Fi Chill',
+    bpm: 118,
+    coverUrl: STITCH_IMAGES.trackCover2,
+    likes: 186,
+    commentsCount: 19,
+    bookmarksCount: 64,
+    license: 'open',
+    isLiked: false,
+    isBookmarked: false,
+    isFollowing: false,
+    isHot: false,
+    isNew: true,
+    isEdm: false,
+    isRookie: true,
+    comments: [
+      { id: 'c4', author: '@小樂 Mochi', text: '聽起來好清爽，非常適合練習節奏！', time: '3 小時前' },
+    ],
+  },
+  {
+    id: 'track-marshmallow-sky',
+    title: '棉花糖星空',
+    artist: '@小樂 Mochi',
+    genre: 'EDM / House',
+    bpm: 122,
+    coverUrl: STITCH_IMAGES.trackCover1,
+    likes: 64,
+    commentsCount: 12,
+    bookmarksCount: 28,
+    license: 'open',
+    isLiked: false,
+    isBookmarked: false,
+    isFollowing: false,
+    isHot: false,
+    isNew: true,
+    isEdm: true,
+    isRookie: true,
+    uploadedByMe: true,
+    comments: [],
+  },
+  {
+    id: 'track-afternoon-soda',
+    title: '午後汽水節拍',
+    artist: '@小樂 Mochi',
+    genre: 'Pop 流行',
+    bpm: 116,
+    coverUrl: STITCH_IMAGES.trackCover2,
+    likes: 41,
+    commentsCount: 8,
+    bookmarksCount: 17,
+    license: 'stream',
+    isLiked: false,
+    isBookmarked: false,
+    isFollowing: false,
+    isHot: false,
+    isNew: true,
+    isEdm: false,
+    isRookie: true,
+    uploadedByMe: true,
+    comments: [],
+  },
+];
+
+export const INITIAL_EXTERNAL_TRACKS: TrackItem[] = [
+  {
+    id: 'ext-midnight-pastel',
+    title: 'Midnight Pastel (Edit)',
+    artist: 'SoraWave',
+    genre: 'Melodic House',
+    bpm: 122,
+    coverUrl: STITCH_IMAGES.trackCover1,
+    likes: 412,
+    commentsCount: 18,
+    bookmarksCount: 95,
+    license: 'stream',
+    platform: 'Spotify',
+    sourceUrl: 'https://open.spotify.com/track/midnight-pastel-edit',
+    isLiked: false,
+  },
+  {
+    id: 'ext-neon-velvet',
+    title: 'Neon Velvet Groove',
+    artist: 'KiraSynth',
+    genre: 'Synth Pop',
+    bpm: 118,
+    coverUrl: STITCH_IMAGES.trackCover2,
+    likes: 289,
+    commentsCount: 11,
+    bookmarksCount: 54,
+    license: 'stream',
+    platform: 'YouTube',
+    sourceUrl: 'https://youtu.be/neon-velvet-groove',
+    isLiked: false,
+  },
+  {
+    id: 'ext-cloud-horizon',
+    title: 'Cloud Horizon (Club Dub)',
+    artist: 'AoiBeats',
+    genre: 'Progressive House',
+    bpm: 126,
+    coverUrl: STITCH_IMAGES.aiExploreWave,
+    likes: 194,
+    commentsCount: 7,
+    bookmarksCount: 41,
+    license: 'stream',
+    platform: 'SoundCloud',
+    sourceUrl: 'https://soundcloud.com/aoibeats/cloud-horizon',
+    isLiked: false,
+  },
+];
+
+export const INITIAL_COURSES: CourseItem[] = [
+  {
+    id: 'course-chord',
+    category: '樂理知識',
+    badgeStyle: 'primary',
+    title: '流行和弦進行入門',
+    subtitle: '互動琴鍵 ・ 12 分鐘',
+    coverUrl: STITCH_IMAGES.courseChordCover,
+    progress: 65,
+    lessons: [
+      {
+        id: 'l1',
+        title: '1-5-6-4 黃金流行進行',
+        summary: '使用 C - G - Am - F 四個和弦打造溫暖又朗朗上口的主歌與副歌情緒。',
+        demoNotes: ['C4', 'E4', 'G4'],
+        completed: true,
+      },
+      {
+        id: 'l2',
+        title: '三和弦的色彩秘密（大調 vs 小調）',
+        summary: '只要把中間的三度音降半音，就能立刻把開朗的大三和弦轉變成柔和憂鬱的小三和弦。',
+        demoNotes: ['D4', 'F4', 'A4'],
+        completed: true,
+      },
+      {
+        id: 'l3',
+        title: '加入七和弦讓編曲更有質感',
+        summary: '在三和弦上方疊加第七音，為 Lo-Fi 與 R&B 旋律帶來夢幻漂浮感。',
+        demoNotes: ['F4', 'A4', 'C4'],
+        completed: false,
+      },
+    ],
+  },
+  {
+    id: 'course-drum',
+    category: '編曲概念',
+    badgeStyle: 'peach',
+    title: 'House 鼓點與 Drop',
+    subtitle: '聲音示範 ・ 10 分鐘',
+    coverUrl: STITCH_IMAGES.courseDrumCover,
+    progress: 30,
+    lessons: [
+      {
+        id: 'd1',
+        title: 'Four-on-the-Floor 四拍大鼓律動',
+        summary: '在每一小節的 1、2、3、4 拍穩定放入 Kick，並在 2、4 拍疊加清脆 Clap。',
+        demoBpm: 124,
+        completed: true,
+      },
+      {
+        id: 'd2',
+        title: 'Sidechain 抽吸感與貝斯閃避',
+        summary: '讓 Bass 在 Kick 敲下的瞬間自動降低音量，保持低頻乾淨又有強勁推進力。',
+        demoBpm: 126,
+        completed: false,
+      },
+      {
+        id: 'd3',
+        title: 'Build-up 堆疊與 Drop 釋放技巧',
+        summary: '運用 Snare Roll 加速、白噪音 Risers 與濾波器開啟，打造令人期待的副歌爆發！',
+        demoBpm: 128,
+        completed: false,
+      },
+    ],
+  },
+];
+
+export const INITIAL_KNOWLEDGE_CATEGORIES: KnowledgeCategory[] = [
+  {
+    id: 'cat-basics',
+    title: '音樂基本概念',
+    subtitle: '音符、音階、節拍與 BPM',
+    icon: 'music_note',
+    iconBgClass: 'bg-light-primary-container text-light-primary dark:bg-dark-primary-container dark:text-dark-on-primary-container',
+    statusType: 'done',
+    completedCount: 4,
+    totalCount: 5,
+    units: [
+      {
+        id: 'b1',
+        title: '認識 BPM 與節拍速度',
+        content: 'BPM（Beats Per Minute）代表每分鐘的拍數。Lo-Fi 常落在 70–90 BPM，流行與 House 多在 115–128 BPM。',
+        completed: true,
+      },
+      {
+        id: 'b2',
+        title: 'C 大調自然音階（Do Re Mi）',
+        content: 'C 大調由白鍵 C-D-E-F-G-A-B 組成，音程關係為「全-全-半-全-全-全-半」，是最容易上手的創作起點。',
+        demoNotes: ['C4', 'D4', 'E4', 'F4', 'G4'],
+        completed: true,
+      },
+      {
+        id: 'b3',
+        title: '4/4 拍與強弱拍律動',
+        content: '大多數現代歌曲採用 4/4 拍，第 1 拍為強拍、第 3 拍為次強拍，第 2、4 拍常放小鼓或拍手聲（Backbeat）。',
+        completed: true,
+      },
+      {
+        id: 'b4',
+        title: '音名與唱名對照表',
+        content: 'C=Do、D=Re、E=Mi、F=Fa、G=Sol、A=La、B=Si，熟記音名能讓你在 DAW 鋼琴捲簾窗快速寫旋律。',
+        demoNotes: ['C4', 'E4', 'G4', 'B4'],
+        completed: true,
+      },
+      {
+        id: 'b5',
+        title: '切分音與 Swing 搖擺感',
+        content: '將部分音符稍微推遲或提前，能讓呆板的機械節奏瞬間產生人味與 Groove 律動。',
+        completed: false,
+      },
+    ],
+  },
+  {
+    id: 'cat-theory',
+    title: '樂理知識與和弦',
+    subtitle: '大小調、三和弦、和弦進行',
+    icon: 'piano',
+    iconBgClass: 'bg-light-secondary-container text-light-secondary dark:bg-dark-secondary-container dark:text-dark-on-secondary-container',
+    statusType: 'progress',
+    completedCount: 3,
+    totalCount: 6,
+    units: [
+      {
+        id: 't1',
+        title: '大三和弦（Major Triad）結構',
+        content: '根音 + 大三度（4個半音）+ 小三度（3個半音），例如 C-E-G，聽感明亮、正向且穩定。',
+        demoNotes: ['C4', 'E4', 'G4'],
+        completed: true,
+      },
+      {
+        id: 't2',
+        title: '小三和弦（Minor Triad）結構',
+        content: '根音 + 小三度（3個半音）+ 大三度（4個半音），例如 D-F-A 或 A-C-E，帶出細膩感性情緒。',
+        demoNotes: ['D4', 'F4', 'A4'],
+        completed: true,
+      },
+      {
+        id: 't3',
+        title: '順階和弦（Diatonic Chords）',
+        content: '在 C 大調中只使用白鍵組成的 7 個和弦（C, Dm, Em, F, G, Am, Bdim）彼此搭配幾乎不會出錯。',
+        demoNotes: ['F4', 'A4', 'C4'],
+        completed: true,
+      },
+      {
+        id: 't4',
+        title: '和弦轉位（Inversions）讓連接更順暢',
+        content: '把和弦的根音移動到高八度，能減少手指或聲部跳動，讓 Pad 與鋼琴伴奏更絲滑。',
+        demoNotes: ['E4', 'G4', 'C4'],
+        completed: false,
+      },
+    ],
+  },
+  {
+    id: 'cat-instruments',
+    title: '樂器認識與編曲結構',
+    subtitle: '鼓組、貝斯、合成器、主歌與 Drop',
+    icon: 'graphic_eq',
+    iconBgClass: 'bg-light-tertiary-container text-light-tertiary dark:bg-dark-tertiary-container dark:text-dark-on-tertiary-container',
+    statusType: 'progress',
+    completedCount: 2,
+    totalCount: 8,
+    units: [
+      {
+        id: 'i1',
+        title: '現代編曲四大支柱：鼓、貝斯、和聲、主旋律',
+        content: '先確立節奏與低音骨幹，再鋪上和弦 Pad 填滿空間，最後放入令人記住的主旋律 Hook。',
+        completed: true,
+      },
+      {
+        id: 'i2',
+        title: '合成器音色分類：Lead、Pluck、Pad、Bass',
+        content: 'Pluck 適合輕快節奏旋律；Pad 負責寬廣氛圍鋪底；Lead 用於抓耳主音；Sub Bass 撐起低頻厚度。',
+        completed: true,
+      },
+      {
+        id: 'i3',
+        title: 'Intro → Verse → Pre-Chorus → Drop / Chorus',
+        content: '透過樂器加減法控制能量曲線：主歌留白、導歌推進、副歌與 Drop 全面展開。',
+        completed: false,
+      },
+    ],
+  },
+  {
+    id: 'cat-mixing',
+    title: '音樂製作與混音',
+    subtitle: '音軌概念、EQ 平衡與空間音效',
+    icon: 'tune',
+    iconBgClass: 'bg-light-surface-container text-light-primary dark:bg-dark-surface-container-high dark:text-dark-primary',
+    statusType: 'idle',
+    completedCount: 0,
+    totalCount: 5,
+    units: [
+      {
+        id: 'm1',
+        title: '高通濾波（High-Pass Filter）清理低頻混濁',
+        content: '在人聲、吉他與合成器 Pad 切掉 100Hz 以下不必要的低頻，把空間留給 Kick 與 Bass。',
+        completed: false,
+      },
+      {
+        id: 'm2',
+        title: 'Pan 聲像擺位與立體聲寬度',
+        content: 'Kick、Bass 與主唱保持正中央（Center），Hi-hat、合音與吉他稍微擺向左右兩側增加層次。',
+        completed: false,
+      },
+      {
+        id: 'm3',
+        title: 'Reverb 殘響與 Delay 延遲的空間魔法',
+        content: '用短 Reverb 讓鼓組更貼合，用長 Reverb + 同步 Delay 讓主旋律在空氣中自然延伸。',
+        completed: false,
+      },
+    ],
+  },
+];
+
+export const INITIAL_QUIZ: QuizQuestion = {
+  categoryLabel: '隨堂聽力與樂理出題',
+  question: '請問 C、E、G 三個音組合起來是什麼和弦？',
+  notes: ['C4', 'E4', 'G4'],
+  noteDisplay: 'C – E – G',
+  options: [
+    { label: 'C 大三和弦', isCorrect: true },
+    { label: 'C 小三和弦', isCorrect: false },
+    { label: 'G 屬七和弦', isCorrect: false },
+  ],
+  explanation: '答對了！C-E-G 是明亮開朗的 C 大三和弦（C Major），由大三度 + 小三度組成。',
+};
+
+export const INITIAL_HISTORY: HistoryItem[] = [
+  {
+    id: 'h1',
+    title: 'Aurora Dream 曲風解析',
+    category: 'AI 探索',
+    timeLabel: '10 分鐘前',
+    icon: 'auto_awesome',
+    iconBgClass: 'bg-light-tertiary-container text-light-on-tertiary-container dark:bg-dark-tertiary-container dark:text-dark-on-tertiary-container',
+    targetTab: 'ai-explore',
+  },
+  {
+    id: 'h2',
+    title: '流行和弦進行入門',
+    category: '樂理知識',
+    timeLabel: '昨天',
+    icon: 'piano',
+    iconBgClass: 'bg-light-secondary-container text-light-on-secondary-container dark:bg-dark-secondary-container dark:text-dark-on-secondary-container',
+    targetTab: 'learn',
+  },
+  {
+    id: 'h3',
+    title: 'House 鼓點與 Drop 結構',
+    category: '編曲概念',
+    timeLabel: '2 天前',
+    icon: 'graphic_eq',
+    iconBgClass: 'bg-accent-sun text-on-accent-sun',
+    targetTab: 'learn',
+  },
+];
+
+export const INITIAL_PRACTICE_RECORDS: PracticeRecord[] = [
+  {
+    id: 'p1',
+    title: '和弦聽力辨識（大三 / 小三）',
+    subtitle: '今天 09:20 ・ 10/10 題答對',
+    expLabel: '+50 EXP',
+    badgeClass: 'bg-accent-mint text-on-accent-mint',
+  },
+  {
+    id: 'p2',
+    title: '120 BPM 節奏模仿打卡',
+    subtitle: '昨天 21:15 ・ 正確率 90%',
+    expLabel: '+40 EXP',
+    badgeClass: 'bg-light-primary-container text-light-on-primary-container dark:bg-dark-primary-container dark:text-dark-on-primary-container',
+  },
+  {
+    id: 'p3',
+    title: '音符與音階基礎測驗',
+    subtitle: '2 天前 ・ 正確率 88%',
+    expLabel: '+35 EXP',
+    badgeClass: 'bg-light-tertiary-container text-light-on-tertiary-container dark:bg-dark-tertiary-container dark:text-dark-on-tertiary-container',
+  },
+];
+
+export const INITIAL_NOTIFICATIONS: NotificationItem[] = [
+  {
+    id: 'n1',
+    title: '連續打卡 7 天達成！',
+    body: '完成今日節奏模仿挑戰即可獲得額外 +50 EXP 獎勵。',
+    time: '5 分鐘前',
+    unread: true,
+    targetTab: 'home',
+  },
+  {
+    id: 'n2',
+    title: '@MochiBeats 回覆了你的留言',
+    body: '「謝謝支持雲朵蘇打！開放授權音檔歡迎拿去 Remix！」',
+    time: '1 小時前',
+    unread: true,
+    targetTab: 'community',
+  },
+  {
+    id: 'n3',
+    title: 'AI 小老師新題庫已更新',
+    body: '新增 5 題進階三和弦與 Drop 結構聽力練習。',
+    time: '昨天',
+    unread: false,
+    targetTab: 'learn',
+  },
+];

@@ -1,0 +1,8 @@
+{
+  "name": "MUSIC LAB",
+  "description": "音樂編曲實驗室 — 結合 AI 曲風辨識、互動樂理小老師、Web Audio 琴鍵與編曲社群的音樂學習平台。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

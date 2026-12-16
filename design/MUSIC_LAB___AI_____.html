@@ -1,0 +1,414 @@
+<!DOCTYPE html><html lang="zh-Hant"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MUSIC LAB — AI 音樂探索</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a85e2aea6a51964f===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'accent-sun': '#FDE047',
+        'on-accent-sun': '#422006',
+        'accent-mint': '#A7F3D0',
+        'on-accent-mint': '#064E3B',
+        'accent-peach': '#FED7AA',
+        'on-accent-peach': '#431407',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'light-primary': '#630ED4',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-container': '#EDE0FF',
+        'light-on-primary-container': '#3F008E',
+        'light-secondary': '#B90A5A',
+        'light-on-secondary': '#FFFFFF',
+        'light-secondary-container': '#FFD9E0',
+        'light-on-secondary-container': '#590027',
+        'light-tertiary': '#005766',
+        'light-on-tertiary': '#FFFFFF',
+        'light-tertiary-container': '#ACEDFF',
+        'light-on-tertiary-container': '#003640',
+        'light-error': '#BA1A1A',
+        'light-on-error': '#FFFFFF',
+        'light-error-container': '#FFDAD6',
+        'light-on-error-container': '#93000A',
+        'light-background': '#FEF7FF',
+        'light-on-background': '#1D1A24',
+        'light-surface': '#FEF7FF',
+        'light-surface-dim': '#DFD7E6',
+        'light-surface-bright': '#FFFFFF',
+        'light-surface-container-lowest': '#FFFFFF',
+        'light-surface-container-low': '#F9F1FF',
+        'light-surface-container': '#F3EBFA',
+        'light-surface-container-high': '#EDE5F4',
+        'light-surface-container-highest': '#E8DFEE',
+        'light-on-surface': '#1D1A24',
+        'light-surface-variant': '#E9DEF4',
+        'light-on-surface-variant': '#4A4455',
+        'light-outline': '#7B7487',
+        'light-outline-variant': '#CCC3D8',
+        'light-inverse-surface': '#332F39',
+        'light-inverse-on-surface': '#F6EEFC',
+        'light-inverse-primary': '#D2BBFF',
+        'light-shadow': '#25005A',
+        'light-scrim': '#1D1A24',
+        'dark-primary': '#D2BBFF',
+        'dark-on-primary': '#3F008E',
+        'dark-primary-container': '#7C3AED',
+        'dark-on-primary-container': '#EDE0FF',
+        'dark-secondary': '#FFB1C4',
+        'dark-on-secondary': '#65002E',
+        'dark-secondary-container': '#B20055',
+        'dark-on-secondary-container': '#FFC0CF',
+        'dark-tertiary': '#4CD7F6',
+        'dark-on-tertiary': '#003640',
+        'dark-tertiary-container': '#007184',
+        'dark-on-tertiary-container': '#B7EFFF',
+        'dark-error': '#FFB4AB',
+        'dark-on-error': '#690005',
+        'dark-error-container': '#93000A',
+        'dark-on-error-container': '#FFDAD6',
+        'dark-background': '#15121B',
+        'dark-on-background': '#E8DFEE',
+        'dark-surface': '#15121B',
+        'dark-surface-dim': '#15121B',
+        'dark-surface-bright': '#3C3742',
+        'dark-surface-container-lowest': '#100D16',
+        'dark-surface-container-low': '#1D1A24',
+        'dark-surface-container': '#221E28',
+        'dark-surface-container-high': '#2C2833',
+        'dark-surface-container-highest': '#37333E',
+        'dark-on-surface': '#E8DFEE',
+        'dark-surface-variant': '#4A4455',
+        'dark-on-surface-variant': '#CCC3D8',
+        'dark-outline': '#958DA1',
+        'dark-outline-variant': '#4A4455',
+        'dark-inverse-surface': '#E8DFEE',
+        'dark-inverse-on-surface': '#332F39',
+        'dark-inverse-primary': '#732EE4',
+        'dark-shadow': '#000000',
+        'dark-scrim': '#000000',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '12px',
+        'md': '16px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '20px',
+        'gutter-xl': '28px',
+        'section': '24px',
+        'page-margin': '20px',
+      },
+      fontFamily: {
+        'display': ['"Boogaloo"', 'sans-serif'],
+        'headline': ['"Boogaloo"', 'sans-serif'],
+        'title': ['"Fredoka"', 'sans-serif'],
+        'body': ['"Fredoka"', 'sans-serif'],
+        'label': ['"Fredoka"', 'sans-serif'],
+        'mono': ['"Source Code Pro"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '400' }],
+        'headline-lg': ['34px', { lineHeight: '40px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-lg-mobile': ['24px', { lineHeight: '30px', letterSpacing: '0px', fontWeight: '400' }],
+        'headline-md': ['20px', { lineHeight: '28px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '22px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '18px', letterSpacing: '0.15px', fontWeight: '500' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-sm': ['11px', { lineHeight: '16px', letterSpacing: '0.25px', fontWeight: '600' }],
+        'mono-md': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '240ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'cubic-bezier(0.2, 0.8, 0.2, 1)',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Boogaloo&amp;family=Fredoka:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;700&amp;family=Source+Code+Pro:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    body { font-family: 'Fredoka', 'Noto Sans TC', sans-serif; }
+  </style>
+<style data-id="immersive-translate-input-injected-css"></style></head>
+<body class="bg-light-surface text-light-on-surface antialiased">
+  <div class="min-h-screen max-w-md mx-auto bg-light-surface flex flex-col relative pb-28">
+
+    <!-- Top App Header -->
+    <header class="sticky top-0 z-20 bg-light-surface border-b border-light-outline-variant px-page-margin py-gutter-md flex items-center justify-between gap-gutter-sm">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-10 h-10 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shadow-sm shrink-0">
+          <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">music_note</span>
+        </div>
+        <div>
+          <h1 class="font-headline text-headline-lg-mobile text-light-primary leading-none tracking-tight" data-design-text-token="headline-lg-mobile">MUSIC LAB</h1>
+          <p class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">音樂編曲實驗室</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-gutter-sm shrink-0">
+        <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center gap-gutter-xs px-gutter-sm py-gutter-xs rounded-full bg-accent-sun text-on-accent-sun tabular-nums shadow-sm shrink-0 whitespace-nowrap">
+          <span class="material-symbols-outlined text-sm" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">local_fire_department</span>
+          <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">7天</span>
+        </span>
+
+        <div class="relative shrink-0">
+          <button data-component-id="button-icon-surface" data-component-type="button" data-component-variant="icon" type="button" aria-label="查看通知" class="inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-surface-container text-light-on-surface hover:bg-light-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-xl" aria-hidden="true">notifications</span>
+          </button>
+          <span role="status" aria-label="有新通知" class="absolute top-1.5 right-1.5 inline-block w-2.5 h-2.5 rounded-full bg-light-secondary ring-2 ring-light-surface"></span>
+        </div>
+
+        <img src="https://lh3.googleusercontent.com/aida/ALJJyrDYkDbD8BpJcnylfkHXBCDnLbzdxMbAtouF5to0mRHvD7hpRKJyOrsRi2I2FC7fwY4sUZfxkvfoQWGuRktgDtX2lQt9zsw5GJ5wH0XthXwj97Ks2tKuhaSuiJPxhclH9TXfr1af4vjJuMK5UHlbxMl_fEb9RMXQBFKN_FIE3y639o-lpUM-6_DOKUSgv86klHZSwmqAMVvWEjB30H5Se7-WgCVOuC8oR03rGdeLLpJFbWqa9c-J" alt="小樂的個人頭像" class="w-10 h-10 rounded-full object-cover border-2 border-light-primary-container shrink-0" data-stitch-original-src="d46a8ccacc188f5d===../../images/avatar_user.jpg">
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 px-page-margin py-gutter-md flex flex-col gap-section">
+
+      <!-- Section 1: 上傳音樂或貼上連結 -->
+      <section aria-labelledby="ai-input-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="ai-input-heading" class="font-body text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">AI 曲風辨識與編曲解析</h2>
+
+        <article data-component-id="card-action-tertiary" data-component-type="card" data-component-variant="action" class="rounded-xl bg-light-tertiary-container text-light-on-tertiary-container p-gutter-md border border-light-outline-variant shadow-sm flex flex-col gap-gutter-md">
+          <img src="https://lh3.googleusercontent.com/aida/ALJJyrALVCBYcneHK1CLzEnVzKHkHSVr7gR12h4HAjA5ELcXecMl6EWcdwCN5N9HGfzlZ64kySYwWI2ljm4wv3Sz3v22WFl0PtITA8_9GPtOPL4CffRfxMRv9cO17fSCn5QeUcVhnT0DOEWTj3hZRSRuamyq_4Hs4zW_E8kXSEu7GquedsVZF3O8_PbGxx1rVkF7E--J424U6fk64c5Rh68ZhuwgbgTOMgryuVdZFhphNAIeIVVtfrkrvbCYJKY" alt="夢幻粉彩音波與水晶稜鏡插畫" class="w-full h-28 rounded-lg object-cover" data-stitch-original-src="7798eda51985b808===../../images/ai_explore_wave.jpg">
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="song-link-input" class="font-body text-label-lg text-light-on-tertiary-container" data-design-text-token="label-lg">貼上歌曲連結或選擇範例曲目</label>
+            <input id="song-link-input" type="url" value="https://soundcloud.com/mochibeats/aurora-dream" class="w-full rounded-full bg-light-surface-container-lowest border border-light-outline-variant px-gutter-md py-2.5 font-body text-body-sm text-light-on-surface focus:outline-none focus:ring-2 focus:ring-light-tertiary">
+          </div>
+
+          <!-- Quick Sample Presets -->
+          <div class="flex items-center gap-gutter-xs overflow-x-auto pb-gutter-xs">
+            
+            
+            
+          </div>
+
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <button type="button" class="inline-flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-md rounded-full bg-light-surface-container-lowest text-light-on-surface border border-light-outline-variant hover:bg-light-surface-container active:scale-95 transition-transform duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-lg" aria-hidden="true">upload_file</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">上傳音檔</span>
+            </button>
+            <button id="analyze-btn" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" type="button" class="inline-flex items-center justify-center gap-gutter-xs py-2.5 px-gutter-md rounded-full bg-light-primary text-light-on-primary shadow-sm hover:opacity-90 active:scale-95 transition-transform duration-state-change whitespace-nowrap">
+              <span class="material-symbols-outlined text-lg" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+              <span class="font-body text-label-lg" data-design-text-token="label-lg">分析曲風</span>
+            </button>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 2: AI 分析報告 -->
+      <section aria-labelledby="ai-report-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between gap-gutter-sm">
+          <h2 id="ai-report-heading" class="font-body text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">分析結果</h2>
+          <span id="track-bpm" class="px-gutter-sm py-gutter-xs rounded-full bg-accent-sun text-on-accent-sun font-mono text-label-sm tabular-nums shrink-0 whitespace-nowrap" data-design-text-token="label-sm">126 BPM</span>
+        </div>
+
+        <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex flex-col gap-gutter-md">
+          <div class="grid grid-cols-2 gap-gutter-sm">
+            <div class="rounded-lg bg-light-primary-container text-light-on-primary-container p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm opacity-80" data-design-text-token="label-sm">主要曲風</span>
+              <span id="track-genre" class="font-body text-label-lg text-balance" data-design-text-token="label-lg">Progressive House</span>
+            </div>
+            <div class="rounded-lg bg-light-secondary-container text-light-on-secondary-container p-gutter-sm flex flex-col gap-gutter-xs">
+              <span class="font-body text-label-sm opacity-80" data-design-text-token="label-sm">融合風格與情緒</span>
+              <span id="track-mood" class="font-body text-label-lg text-balance" data-design-text-token="label-lg">Melodic ・ 夢幻激昂</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">樂器組成</span>
+            <div id="track-instruments" class="flex flex-wrap gap-gutter-xs">
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm" data-design-text-token="label-sm">4/4 強拍大鼓</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm" data-design-text-token="label-sm">Sidechain 貝斯</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm" data-design-text-token="label-sm">寬廣合成器 Pad</span>
+              <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm" data-design-text-token="label-sm">清亮 Pluck 旋律</span>
+            </div>
+          </div>
+
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-body text-label-lg text-light-on-surface" data-design-text-token="label-lg">編曲與節奏特色</span>
+            <p id="track-notes" class="font-body text-body-sm text-light-on-surface-variant text-pretty" data-design-text-token="body-sm">採用經典 Four-on-the-floor 穩健鼓點，主副歌之間透過長段 Risers 堆疊張力，在 Drop 段釋放寬廣的立體聲合成器。</p>
+          </div>
+        </article>
+      </section>
+
+      <!-- Section 3: 延伸學習推薦課程 -->
+      <section aria-labelledby="ai-recommend-heading" class="flex flex-col gap-gutter-sm">
+        <h2 id="ai-recommend-heading" class="font-body text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">AI 為你推薦延伸課程</h2>
+
+        <a href="#learn" data-component-id="card-interactive" data-component-type="card" data-component-variant="interactive" class="rounded-xl bg-light-secondary-container text-light-on-secondary-container p-gutter-md border border-light-outline-variant shadow-sm hover:opacity-95 active:scale-95 transition-transform duration-state-change flex items-center justify-between gap-gutter-md">
+          <div class="flex items-center gap-gutter-md min-w-0">
+            <img src="https://lh3.googleusercontent.com/aida/ALJJyrC0i2ogSkGlB3OBQ8L_eYIm1LE7hmeuWH2SKhB21nNE_BbwHWcTVcplMv3x5hK1ZO3i3w3ilbPrPBgAFb-EYcxzBqP5VyJqBZJDrzPlk5VM1fy51krqm52QV7RuzJ6heyQhbaS3j_wIzL-TikeJRheO1UpL9FxCyfkE38C0N5UNfEpHyTFw9JzUeU3lFq8_lYiVc6a8hd9beM5IJ6GEF-btupVLXaQXMiPK3vV3g-tZWDNCgHgug2BC48owFQ" alt="House 鼓點入門課程封面" class="w-16 h-16 rounded-lg object-cover shrink-0" data-stitch-original-src="08d00dfab02e3ccf===../../images/course_drum_cover.jpg">
+            <div class="flex flex-col gap-gutter-xs min-w-0">
+              <span id="course-tag" class="font-body text-label-sm text-light-secondary" data-design-text-token="label-sm">根據 Progressive House 推薦</span>
+              <h3 id="course-title" class="font-body text-title-md text-light-on-secondary-container truncate" data-design-text-token="title-md">House 鼓點與 Sidechain 入門</h3>
+              <p class="font-body text-body-sm text-light-on-secondary-container opacity-85" data-design-text-token="body-sm">10 分鐘實作 ・ +60 EXP</p>
+            </div>
+          </div>
+          <span class="material-symbols-outlined text-2xl shrink-0" aria-hidden="true">arrow_forward</span>
+        </a>
+      </section>
+
+      <!-- Section 4: 相似曲風與推薦歌曲 -->
+      <section aria-labelledby="similar-tracks-heading" class="flex flex-col gap-gutter-sm">
+        <div class="flex items-center justify-between">
+          <h2 id="similar-tracks-heading" class="font-body text-headline-md text-light-on-surface text-balance" data-design-text-token="headline-md">相似曲風與推薦歌曲</h2>
+          <span class="font-body text-body-sm text-light-on-surface-variant" data-design-text-token="body-sm">Melodic House</span>
+        </div>
+
+        <div class="flex flex-col gap-gutter-sm">
+          <article class="rounded-xl bg-light-surface-container-lowest border border-light-outline-variant p-gutter-md shadow-sm flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-md min-w-0">
+              <img src="https://lh3.googleusercontent.com/aida/ALJJyrCLGGubOiushMtHBgGCLdoLC_gOrCyVUqmVfyAXDMhRauOSm-po4j2uTGRv4M-8l2TavFQFllHJSWomajAFa4AkvZ1tlZbDEyvMPQDfDIVxhTV7qzj7mnGwah2d9NFYJOQ4ncFdHZM1PN9CJipQWs1TttOGYpntkdsFrhyZ_HnSEsUlvnRLGNuPHhdeklRkCxu3J1xHEon1b7UJYgyHUnO-_z47hwSDCpG1ChUtJmyvpeHYKtaFaXcR" alt="Starlight Pulse 封面" class="w-12 h-12 rounded-lg object-cover shrink-0" data-stitch-original-src="e62efc11b89c4bea===../../images/track_cover_1.jpg">
+              <div class="flex flex-col min-w-0">
+                <h3 class="font-body text-title-md text-light-on-surface truncate" data-design-text-token="title-md">Starlight Pulse</h3>
+                <p class="font-body text-body-sm text-light-on-surface-variant truncate" data-design-text-token="body-sm">Deep House ・ 124 BPM</p>
+              </div>
+            </div>
+            <button data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="試聽 Starlight Pulse" class="shrink-0 inline-flex items-center justify-center w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container hover:bg-light-primary hover:text-light-on-primary transition-colors duration-state-change">
+              <span class="material-symbols-outlined text-xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">play_arrow</span>
+            </button>
+          </article>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- Bottom 5-Tab Navigation Bar (Order: 設定、AI 探索、首頁、學習、社群平台 | Active: AI 探索) -->
+    <nav aria-label="主要導覽" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-md z-30 bg-light-surface-container-lowest border-t border-light-outline-variant px-gutter-xs py-gutter-sm shadow-lg">
+      <ul class="grid grid-cols-5 items-center gap-gutter-xs">
+        <li>
+          <a href="#settings" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">settings</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">設定</span>
+          </a>
+        </li>
+        <li>
+          <a href="#ai-explore" aria-current="page" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-primary">
+            <span class="material-symbols-outlined text-2xl" style="font-variation-settings: &#39;FILL&#39; 1;" aria-hidden="true">auto_awesome</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">AI 探索</span>
+          </a>
+        </li>
+        <li>
+          <a href="#home" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">home</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">首頁</span>
+          </a>
+        </li>
+        <li>
+          <a href="#learn" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">school</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">學習</span>
+          </a>
+        </li>
+        <li>
+          <a href="#community" class="flex flex-col items-center justify-center gap-gutter-xs py-gutter-xs rounded-lg text-light-on-surface-variant hover:text-light-primary transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-2xl" aria-hidden="true">forum</span>
+            <span class="font-body text-label-sm whitespace-nowrap" data-design-text-token="label-sm">社群平台</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+  </div>
+
+  <script>
+    const presets = {
+      house: {
+        url: 'https://soundcloud.com/mochibeats/aurora-dream',
+        title: 'Aurora Dream',
+        bpm: '126 BPM',
+        genre: 'Progressive House',
+        mood: 'Melodic ・ 夢幻激昂',
+        instruments: ['4/4 強拍大鼓', 'Sidechain 貝斯', '寬廣合成器 Pad', '清亮 Pluck 旋律'],
+        notes: '採用經典 Four-on-the-floor 穩健鼓點，主副歌之間透過長段 Risers 堆疊張力，在 Drop 段釋放寬廣的立體聲合成器。',
+        courseTag: '根據 Progressive House 推薦',
+        courseTitle: 'House 鼓點與 Sidechain 入門'
+      },
+      synth: {
+        url: 'https://open.spotify.com/track/bubblegum-synth',
+        title: '泡泡糖 Synth',
+        bpm: '118 BPM',
+        genre: 'Synth Pop',
+        mood: 'Future Funk ・ 歡樂多巴胺',
+        instruments: ['復古類比合成器', '彈跳 Funk Bass', '清脆 Clap 拍手聲', '糖果琶音 Arp'],
+        notes: '以輕快跳躍的 16 分音符切分貝斯為骨幹，搭配明亮飽和的復古合成器音色與閃耀琶音，營造滿滿的多巴胺活力。',
+        courseTag: '根據 Synth Pop 推薦',
+        courseTitle: '復古合成器音色與琶音設計'
+      },
+      lofi: {
+        url: 'https://youtu.be/cloud-lofi-beats',
+        title: '雲朵 Lo-Fi',
+        bpm: '82 BPM',
+        genre: 'Lo-Fi Hip-Hop',
+        mood: 'Chillhop ・ 放鬆療癒',
+        instruments: ['黑膠雜訊氛圍', '溫暖電鋼琴', '慵懶搖擺鼓組', '柔和 Sub Bass'],
+        notes: '刻意加入微幅 Swing 搖擺節奏與柔和低通濾波電鋼琴七和弦，打造適合深夜創作與專注學習的溫柔氛圍。',
+        courseTag: '根據 Lo-Fi Hip-Hop 推薦',
+        courseTitle: '爵士七和弦與 Lo-Fi 搖擺節奏'
+      }
+    };
+
+    document.querySelectorAll('.preset-btn').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const data = presets[btn.dataset.preset];
+        if (!data) return;
+        document.querySelectorAll('.preset-btn').forEach((b) => {
+          b.classList.remove('bg-light-primary', 'text-light-on-primary');
+          b.classList.add('bg-light-surface-container-lowest', 'text-light-on-surface');
+        });
+        btn.classList.add('bg-light-primary', 'text-light-on-primary');
+        btn.classList.remove('bg-light-surface-container-lowest', 'text-light-on-surface');
+
+        document.getElementById('song-link-input').value = data.url;
+        document.getElementById('track-title').textContent = data.title;
+        document.getElementById('track-bpm').textContent = data.bpm;
+        document.getElementById('track-genre').textContent = data.genre;
+        document.getElementById('track-mood').textContent = data.mood;
+        document.getElementById('track-notes').textContent = data.notes;
+        document.getElementById('course-tag').textContent = data.courseTag;
+        document.getElementById('course-title').textContent = data.courseTitle;
+
+        const instWrap = document.getElementById('track-instruments');
+        instWrap.innerHTML = '';
+        data.instruments.forEach((inst) => {
+          const span = document.createElement('span');
+          span.className = 'px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container text-light-on-surface font-body text-label-sm';
+          span.setAttribute('data-design-text-token', 'label-sm');
+          span.textContent = inst;
+          instWrap.appendChild(span);
+        });
+      });
+    });
+  </script>
+
+
+</body></html>
