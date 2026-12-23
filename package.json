@@ -1,14 +1,21 @@
 {
-  "name": "react-example",
+  "name": "music-lab",
   "private": true,
-  "version": "0.0.0",
+  "version": "1.0.0",
+  "description": "MUSIC LAB 音樂編曲實驗室 — 結合 AI 曲風辨識、互動樂理小老師、Web Audio 琴鍵與編曲社群的音樂學習平台。",
   "type": "module",
+  "engines": {
+    "node": ">=20.19.0"
+  },
   "scripts": {
     "dev": "tsx server.ts",
-    "start": "node server.ts",
+    "dev:client": "vite",
     "build": "vite build",
+    "build:server": "esbuild server.ts --bundle --platform=node --format=esm --packages=external --outfile=server.js",
+    "build:all": "npm run build && npm run build:server",
+    "start": "node server.js",
     "preview": "vite preview",
-    "clean": "rm -rf dist server.js",
+    "clean": "node -e \"import('node:fs').then(fs => { fs.rmSync('dist', { recursive: true, force: true }); fs.rmSync('server.js', { force: true }); })\"",
     "lint": "tsc --noEmit"
   },
   "dependencies": {
@@ -24,14 +31,14 @@
     "vite": "^8.3.0"
   },
   "devDependencies": {
+    "@types/express": "^4.17.21",
     "@types/node": "^22.14.0",
     "@types/react": "^19.3.0",
     "@types/react-dom": "^19.3.0",
     "autoprefixer": "^10.4.21",
-    "esbuild": "^0.25.0",
+    "esbuild": "^0.28.0",
     "tailwindcss": "^4.3.3",
     "tsx": "^4.21.0",
-    "typescript": "^7.0.2",
-    "@types/express": "^4.17.21"
+    "typescript": "^7.0.2"
   }
 }

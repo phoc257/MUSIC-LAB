@@ -1,8 +1,108 @@
+# ==========================================
+# Dependencies（套件相依）
+# ==========================================
 node_modules/
-build/
+.pnp/
+.pnp.*
+
+# ==========================================
+# Build & Production Outputs（建置產物）
+# ==========================================
 dist/
-coverage/
-.DS_Store
-*.log
-.env*
+dist-ssr/
+build/
+out/
+server.js
+*.tsbuildinfo
+
+# ==========================================
+# Environment & Privacy / Secrets（環境變數與隱私敏感檔）
+# ==========================================
+.env
+.env.*
 !.env.example
+*.local
+*.pem
+*.key
+*.crt
+*.cert
+*.p12
+*.pfx
+*.jks
+credentials.json
+credentials.*.json
+service-account*.json
+secrets/
+.secrets/
+
+# ==========================================
+# Logs & Debug（日誌檔）
+# ==========================================
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+bun-debug.log*
+lerna-debug.log*
+
+# ==========================================
+# Cache & Temp Files（快取與暫存檔）
+# ==========================================
+.cache/
+.vite/
+.eslintcache
+.turbo/
+.parcel-cache/
+tmp/
+temp/
+*.tmp
+*.temp
+*.bak
+*.swp
+*.swo
+*~
+
+# ==========================================
+# Testing & Coverage（測試報告與覆蓋率）
+# ==========================================
+coverage/
+.nyc_output/
+playwright-report/
+test-results/
+
+# ==========================================
+# Local Data & Uploads（本地資料與上傳暫存）
+# ==========================================
+*.sqlite
+*.sqlite3
+*.db
+uploads/
+
+# ==========================================
+# IDE / Editor（編輯器設定）
+# ==========================================
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+.project
+.classpath
+.settings/
+
+# ==========================================
+# OS Generated Files（作業系統暫存檔）
+# ==========================================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
